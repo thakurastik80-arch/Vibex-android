@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.netlify.astik_musicc.twa",
+        "sha256_cert_fingerprints": ["EC:FC:78:C2:86:F2:5F:6E:78:74:F5:5B:7B:D8:EF:A5:96:86:40:13:27:15:79:09:83:6F:F5:E4:98:6A:CA:1C"]
+      }
+    }]
