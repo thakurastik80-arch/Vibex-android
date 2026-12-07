@@ -57,3 +57,4 @@ jobs:
         with:
           name: VIBEX-debug-APK
           path: apk-output/*.apk
+
