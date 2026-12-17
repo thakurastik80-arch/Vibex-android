@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VIBEX">
+<meta name="description" content="VIBEX ULTRA — FEEL EVERY BEAT. OWN YOUR VIBE. Offline player, radio, AI mood music, lyrics and more.">
+<title>VIBEX ULTRA — Feel Every Beat. Own Your Vibe.</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/premium.css">
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar">
+ <div class="brand">
+  <div class="brand-icon">♬</div>
+  <h1>VIB<span>EX</span></h1>
+  <p>ULTRA · OWN YOUR VIBE ♫</p>
+ </div>
+ <nav class="nav">
+  <button class="active" data-view="home">⌂ <span>Home</span></button>
+  <button data-view="search">⌕ <span>Search</span></button>
+  <button data-open="ai">✦ <span>VIBEX AI</span></button>
+  <button data-view="liked">♡ <span>Liked Songs</span></button>
+  <button data-view="playlist">☷ <span>My Playlist</span></button>
+  <button data-view="recent">◷ <span>Recently Played</span></button>
+  <button data-open="radio">📻 <span>Radio</span></button>
+  <button data-open="mood">🧠 <span>Mood</span></button>
+  <button data-open="rooms">🎧 <span>Rooms</span></button>
+  <button data-open="wrapped">🎁 <span>Time Machine</span></button>
+  <button data-open="queue">☰ <span>Queue</span></button>
+  <button data-open="albums">💿 <span>Albums</span></button>
+  <button data-open="history">📜 <span>History</span></button>
+  <button data-open="playlists">🎼 <span>Playlists</span></button>
+ </nav>
+ <div class="sidebar-bottom">ONE APP · UNLIMITED VIBES</div>
+</aside>
+
+<main class="main">
+ <div class="topbar">
+  <div class="search">
+   <span>⌕</span>
+   <input id="searchBox" type="search" placeholder="Search songs, artists…" autocomplete="off" enterkeyhint="search">
+   <div id="sugBox" class="sug-box" role="listbox"></div>
+  </div>
+  <button class="pro" id="topAI" aria-label="Open VIBEX AI">✦ AI</button>
+  <div class="profile">♬</div>
+ </div>
+
+ <section class="hero" id="hero">
+  <div class="hero-content">
+   <small>WELCOME TO YOUR MUSIC WORLD</small>
+   <h2>VIB<span>EX</span></h2>
+   <p>Feel every beat. Own your vibe. 🎧</p>
+   <label class="primary" for="fileInput">▶ Add Your Music</label>
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="shortcuts">
+   <button class="shortcut" data-view="liked"><b>♥</b>Liked Songs</button>
+   <button class="shortcut" data-view="playlist"><b>♫</b>My Playlist</button>
+   <button class="shortcut" data-view="recent"><b>◷</b>Recently Played</button>
+   <label class="shortcut" for="fileInput"><b>＋</b>Add Music</label>
+   <button class="shortcut" data-view="most"><b>🔥</b>Most Played</button>
+   <button class="shortcut" id="openOnline"><b>🌐</b>Online Music</button>
+   <button class="shortcut" id="openStats"><b>📊</b>My Vibe</button>
+   <button class="shortcut" data-open="radio"><b>📻</b>Radio</button>
+   <button class="shortcut" data-open="mood"><b>🧠</b>Mood AI</button>
+   <button class="shortcut" data-open="rooms"><b>🎧</b>Rooms</button>
+   <button class="shortcut" data-open="wrapped"><b>🎁</b>Time Machine</button>
+   <button class="shortcut" data-open="playlists"><b>🎼</b>Playlists</button>
+   <button class="shortcut" id="openSettings"><b>⚙</b>Settings</button>
+  </div>
+ </section>
+
+ <div id="homeExtras">
+  <section class="section" id="forYouWrap" style="display:none">
+   <div class="section-head"><h3>✨ Made for you</h3></div>
+   <div class="hrow" id="forYou"></div>
+  </section>
+  <section class="section" id="recentWrap" style="display:none">
+   <div class="section-head"><h3>◷ Jump back in</h3><button class="linkbtn" data-open="history">See all</button></div>
+   <div class="hrow" id="recentRow"></div>
+  </section>
+  <section class="section" id="albumWrap" style="display:none">
+   <div class="section-head"><h3>💿 Favorite albums</h3><button class="linkbtn" data-open="albums">All albums</button></div>
+   <div class="hrow" id="albumRow"></div>
+  </section>
+ </div>
+
+ <section class="section" id="vibeSection">
+  <div class="section-head"><h3>🎛️ Vibe Modes</h3></div>
+  <div class="vibes" id="vibes"></div>
+ </section>
+
+ <section class="section" id="musicSection">
+  <div class="section-head">
+   <h3 id="sectionTitle">🔥 Your Music</h3>
+   <div class="head-actions">
+    <select id="sortSel" class="sortsel" aria-label="Sort songs">
+     <option value="added">Added</option><option value="az">A–Z</option>
+     <option value="new">Newest</option><option value="played">Most played</option>
+    </select>
+    <button id="shareBtn" style="display:none">📤 Share</button>
+    <button id="addButton">＋ Add Songs</button>
+   </div>
+  </div>
+  <div class="chips" id="searchMode" style="display:none"><button class="chip on" data-m="local">📱 My Songs</button><button class="chip" data-m="online">🌐 Online</button></div>
+  <div class="chips" id="searchType" style="display:none"><button class="chip on" data-f="songs">Songs</button><button class="chip" data-f="artists">Artists</button><button class="chip" data-f="albums">Albums</button></div>
+  <div class="chips" id="olFilter" style="display:none"><button class="chip on" data-of="all">All sources</button><button class="chip" data-of="YouTube">YouTube</button><button class="chip" data-of="Audius">Audius</button><button class="chip" data-of="Apple">Apple</button></div>
+  <div id="playlist">
+   <div class="empty">🎵 Your music library is waiting.<br><br>Tap “Add Songs” to select music from your phone.</div>
+  </div>
+ </section>
+
+ <section class="section" id="suggestions">
+  <div class="section-head"><h3>✨ Your Music Space</h3></div>
+  <div class="cards">
+   <button class="card" data-act="collection"><div class="art one">🎤</div><h4>My Collection</h4><p>Your favourite tracks</p></button>
+   <button class="card" data-act="liked"><div class="art two">💜</div><h4>Love Vibes</h4><p>Your liked songs</p></button>
+   <button class="card" data-act="night"><div class="art three">🌙</div><h4>Night Mood</h4><p>Apply night vibe</p></button>
+   <button class="card" data-act="chill"><div class="art four">🌌</div><h4>Chill Zone</h4><p>Apply chill vibe</p></button>
+  </div>
+ </section>
+
+ <input type="file" id="fileInput" accept="audio/*" multiple>
+</main>
+</div>
+
+<!-- VIBEX AI -->
+<section id="aiPanel" aria-label="VIBEX AI assistant" aria-hidden="true" data-state="idle">
+ <header class="ai-head">
+  <div class="ai-orb sm"><i></i><i></i><i></i><b></b></div>
+  <div class="ai-title"><b>VIBEX AI</b><small>Your Personal Music &amp; App Assistant</small></div>
+  <button class="ai-ic" id="aiSpeak" aria-label="Speak replies">🔇</button>
+  <button class="ai-ic" id="aiLang" aria-label="Voice language">EN</button>
+  <button class="ai-ic" id="aiClear" aria-label="Clear chat">🗑</button>
+  <button class="ai-ic" id="aiClose" aria-label="Close VIBEX AI">✕</button>
+ </header>
+ <div id="aiStatus" class="ai-status"></div>
+ <div id="aiBody" class="ai-body">
+  <div class="ai-hero">
+   <div class="ai-orb"><i></i><i></i><i></i><b></b></div>
+   <h2>Hi, I'm VIBEX AI</h2>
+   <p>Ask for songs by mood, get help with VIBEX, or say “pause”, “next song”, “volume up”, “अगला गाना”.</p>
+  </div>
+  <div id="aiMsgs" aria-live="polite"></div>
+ </div>
+ <div class="ai-quick" id="aiQuick">
+  <button class="chip" data-q="Chill Hindi songs for tonight">🌙 Chill Hindi</button>
+  <button class="chip" data-q="Workout mix with English and Hindi songs">💪 Workout mix</button>
+  <button class="chip" data-q="Recommend songs based on my listening history">🎧 For me</button>
+  <button class="chip" data-q="Songs similar to Arijit Singh">🎤 Similar artists</button>
+  <button class="chip" data-q="How do I use Touch Guard?">🔒 Touch Guard</button>
+  <button class="chip" data-q="My music is not playing, help">🛠 Fix playback</button>
+  <button class="chip" data-q="How do I use the equalizer?">🎚️ Equalizer</button>
+ </div>
+ <div class="ai-input">
+  <button class="ai-mic" id="aiMic" aria-label="Voice input">🎙</button>
+  <input id="aiText" type="text" placeholder="Ask VIBEX AI…" enterkeyhint="send" autocomplete="off" maxlength="500">
+  <button class="ai-send" id="aiSend" aria-label="Send">➤</button>
+ </div>
+</section>
+<button id="aiFab" aria-label="Open VIBEX AI"><span class="ai-orb sm"><i></i><i></i><i></i><b></b></span></button>
+
+<!-- mini player -->
+<div class="player">
+ <div class="player-song">
+  <div class="player-art">🎧</div>
+  <div style="min-width:0">
+   <strong id="songName">No Song Playing</strong>
+   <small id="artist">Add music from your phone</small>
+  </div>
+  <button class="heart" id="likeBtn" aria-label="Like">♡</button>
+ </div>
+ <div class="player-center">
+  <div class="player-controls">
+   <button id="shuffle" aria-label="Smart shuffle">🔀</button>
+   <button id="prev" aria-label="Previous">⏮</button>
+   <button class="main-play" id="play" aria-label="Play or pause">▶</button>
+   <button id="next" aria-label="Next">⏭</button>
+   <button id="repeat" aria-label="Repeat song">🔁</button>
+  </div>
+  <div class="seekline">
+   <small id="current">0:00</small>
+   <input type="range" id="seek" value="0" min="0" max="100" aria-label="Seek">
+   <small id="duration">0:00</small>
+  </div>
+ </div>
+ <div class="player-extra">
+  <button id="miniQueue" aria-label="Queue">☰</button>
+  <input type="range" class="vol-range" min="0" max="100" value="100" aria-label="Volume">
+ </div>
+</div>
+
+<!-- mobile bottom navigation -->
+<nav id="bottomNav" aria-label="Main">
+ <button class="active" data-view="home" data-nav="home"><b>⌂</b><span>Home</span></button>
+ <button data-view="search" data-nav="search"><b>⌕</b><span>Search</span></button>
+ <button class="bn-ai" data-open="ai" data-nav="ai" aria-label="VIBEX AI"><i class="ai-orb sm"><i></i><i></i><i></i><b></b></i><span>AI</span></button>
+ <button data-open="library" data-nav="lib"><b>♫</b><span>Library</span></button>
+ <button data-open="settings" data-nav="more"><b>⚙</b><span>Settings</span></button>
+</nav>
+
+<!-- full-screen player -->
+<div class="full-player pt-aurora" id="fullPlayer">
+ <div class="fp-bg" aria-hidden="true"></div>
+ <div class="fp-top">
+  <button class="close-player" id="closeFull" aria-label="Close player">⌄</button>
+  <div class="full-label">NOW PLAYING</div>
+  <button class="fp-icon" id="fpLock" data-tg-btn aria-label="Magic Lock — lock touches inside VIBEX">🔒</button>
+ </div>
+ <div class="fp-body">
+  <div class="fp-art-col" id="fpArt">
+   <div class="big-cover">🎧</div>
+   <div class="gest-flash" id="gestFlash"></div>
+   <p class="fp-hint">Swipe ◀ ▶ to skip · double-tap sides to seek</p>
+  </div>
+  <div class="fp-info-col">
+   <h2 id="fullSongName">No Song Playing</h2>
+   <p id="fullArtist">Playing from your phone</p>
+   <div class="visualizer" id="visualizer">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+   </div>
+   <canvas id="vizC" width="880" height="340"></canvas>
+   <small class="viz-note" id="vizNote"></small>
+   <div class="lyrics" id="lyrics"><p class="lyr-empty">No lyrics yet — tap “Find online” or add a .lrc file.</p></div>
+   <div class="lyr-tools">
+    <button class="chip" id="lyrSmall" aria-label="Smaller lyrics">A−</button>
+    <button class="chip" id="lyrBig" aria-label="Bigger lyrics">A+</button>
+    <button class="chip" id="lyrBack" aria-label="Lyrics earlier">⏪ .5s</button>
+    <button class="chip" id="lyrFwd" aria-label="Lyrics later">.5s ⏩</button>
+    <button class="chip" id="lyrFind">🔎 Find online</button>
+    <button class="chip" id="addLyrics">🎤 .lrc</button>
+   </div>
+  </div>
+ </div>
+ <div class="fp-bottom">
+  <div class="full-progress">
+   <input type="range" id="fullSeek" min="0" max="100" value="0" aria-label="Seek">
+   <div><small id="fullCurrent">0:00</small><small id="fullDuration">0:00</small></div>
+  </div>
+  <div class="full-controls">
+   <button id="fpShuffle" class="fp-sm" aria-label="Smart shuffle">🔀</button>
+   <button id="fullPrev" aria-label="Previous">⏮</button>
+   <button id="fullPlay" aria-label="Play or pause">▶</button>
+   <button id="fullNext" aria-label="Next">⏭</button>
+   <button id="fpRepeat" class="fp-sm" aria-label="Repeat song">🔁</button>
+  </div>
+  <div class="tools">
+   <button class="chip" id="fpLike" aria-label="Like">♡</button>
+   <button class="chip" id="toolSleep">🌙 Sleep</button>
+   <button class="chip" id="toolSpeed">⚡ 1x</button>
+   <button class="chip" id="toolViz">🎨 Visual</button>
+   <button class="chip" id="fpQueue">☰ Queue</button>
+   <button class="chip" id="fpAddPl">🎼 ＋ Playlist</button>
+   <button class="chip" id="openEQ">🎚️ Equalizer</button>
+  </div>
+  <div class="fp-vol"><span>🔈</span><input type="range" class="vol-range" min="0" max="100" value="100" aria-label="Volume"><span>🔊</span></div>
+  <div class="full-footer">FEEL EVERY BEAT ♫</div>
+ </div>
+
+ <div class="eq-panel" id="eqPanel">
+  <div class="eq-heading"><h3>🎚️ Equalizer</h3><button id="closeEQ" aria-label="Close equalizer">✕</button></div>
+  <p>Presets, 10 bands, bass boost. Applies to songs on your phone.</p>
+  <div class="chips eq-presets" id="eqPresets"></div>
+  <div class="chips" style="justify-content:center"><button class="chip" id="eqSave">💾 Save my preset</button></div>
+  <button class="bass-button" id="bassBoost">🔊 BASS BOOST: OFF</button>
+  <button class="bass-button" id="trebleBoost">✨ TREBLE ENHANCE: OFF</button>
+  <p class="note" id="eqNote"></p>
+  <div class="eq-sliders" id="eqSliders"></div>
+  <button class="eq-reset" id="resetEQ">↺ Reset Equalizer</button>
+ </div>
+</div>
+
+<!-- Touch Guard overlay -->
+<div id="touchGuard" aria-hidden="true" role="dialog" aria-label="Magic Lock is on">
+ <div class="tg-pill" id="tgPill">🔒 Magic Lock on</div>
+ <div class="tg-hint" id="tgHint"></div>
+ <button class="tg-unlock" id="tgUnlock" aria-label="Press and hold for 2 seconds to unlock">
+  <svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true"><circle class="tg-bg" cx="36" cy="36" r="30"/><circle class="tg-fg" cx="36" cy="36" r="30"/></svg>
+  <span class="tg-ic">🔓</span>
+  <span class="tg-label">Hold to unlock</span>
+ </button>
+</div>
+
+<div id="netBar" role="status"></div>
+<div id="ytBox"><button id="ytClose" aria-label="Close video">✕</button><div id="ytPlayer"></div></div>
+
+<!-- sheets -->
+<div class="sheet" id="settings"><div class="sheet-body">
+ <div class="sheet-head"><h3>⚙ Settings</h3><button id="closeSettings">✕</button></div>
+ <h4>🎨 Theme</h4><div class="chips" id="themeChips"></div>
+ <h4>🎨 Custom accent colour</h4><div id="accentBox"></div>
+ <h4>🖼️ Player theme</h4><div class="chips" id="ptChips"></div>
+ <h4>🎚️ Crossfade between songs</h4><div class="chips" id="cfChips"></div>
+ <h4>⏭ Gapless playback</h4><div class="chips" id="gapChips"></div>
+ <p class="note">Gapless pre-loads the next song for a near-seamless switch. It is best-effort and depends on your phone.</p>
+ <h4>🔋 Performance</h4><div class="chips" id="perfChips"></div>
+ <p class="note">Battery saver reduces blur, animation and visualizer frame rate. Auto turns it on for phones with 4 GB RAM or less, or when the battery is at 20% or lower (where the browser reports it).</p>
+ <h4>✦ Personalization</h4><div class="chips" id="consentChips"></div>
+ <p class="note">When allowed, your listening history and likes (kept on this phone) are used for “Made for you” and VIBEX AI recommendations. When you ask the AI something, only a short summary is sent through VIBEX's server to Google's Gemini API. On Gemini's free tier, Google may use submitted content to improve its products.</p>
+ <div class="chips"><button class="chip" id="clearHist">Clear listening history</button><button class="chip" id="clearQHist">Clear search history</button></div>
+ <h4>🔒 Privacy</h4><div class="chips" id="histChips"></div>
+ <p class="note">When off, VIBEX stops recording play history and statistics. Everything stays on this phone either way.</p>
+ <div class="chips"><button class="chip" id="clearAllData">🗑 Clear ALL listening data</button></div>
+ <h4>🔑 YouTube key (optional)</h4>
+ <div class="chips"><input id="ytKeyIn" class="keyin" type="password" placeholder="Paste YouTube API key" autocomplete="off"><button class="chip" id="ytKeySave">Save</button></div>
+ <p class="note">Not needed if the site owner configured the server key. Songs play inside a small YouTube player.</p>
+ <h4>📣 Share VIBEX</h4>
+ <div class="chips"><button class="chip" id="inviteBtn">Invite friends</button></div>
+ <h4>💾 Backup</h4>
+ <div class="chips"><button class="chip" id="exportBtn">⬇ Export</button><button class="chip" id="importBtn">⬆ Import</button></div>
+ <p class="note">Backup saves likes, playlist, play counts, history, presets and settings. Song files stay on this phone.</p>
+</div></div>
+<input type="file" id="importFile" hidden>
+<input type="file" id="lrcFile" hidden>
+<div id="toast"></div>
+
+<div id="splash">
+ <div class="sp-orb"><i></i><i></i><i></i></div>
+ <div class="sp-logo">VIBEX</div>
+ <div class="sp-ultra">ULTRA</div>
+ <div class="sp-tag">FEEL EVERY BEAT · OWN YOUR VIBE</div>
+ <div class="sp-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div id="onboard"><div class="ob-card">
+ <div class="ob-emoji" id="obE"></div><h2 id="obT"></h2><p id="obP"></p>
+ <div class="ob-dots" id="obD"></div>
+ <button class="primary" id="obNext">Next</button><button class="ob-skip" id="obSkip">Skip</button>
+</div></div>
+
+<div class="sheet" id="toolSheet"><div class="sheet-body">
+ <div class="sheet-head"><h3>⚙ Player tools</h3><button id="closeTools">✕</button></div>
+ <h4>🌙 Sleep timer</h4><div class="chips" id="sleepChips"></div>
+ <div class="chips"><input id="sleepCustom" class="keyin" type="number" min="1" max="600" inputmode="numeric" placeholder="Minutes" style="max-width:110px"><button class="chip" id="sleepSet">Set</button><button class="chip" id="sleepPlus">+15 min</button><button class="chip" id="sleepCancel" style="display:none">✕ Cancel timer</button></div>
+ <div class="chips" id="sleepFadeChips"></div>
+ <h4>⚡ Speed</h4><div class="chips" id="speedChips"></div>
+ <p class="note">Speed works for phone songs, Audius and YouTube.</p>
+</div></div>
+<div class="sheet" id="statsSheet"><div class="sheet-body">
+ <div class="sheet-head"><h3>📊 My Vibe</h3><button id="closeStats">✕</button></div>
+ <div id="statsBody"></div>
+ <button class="primary" id="shareStats" style="width:100%;margin-top:14px">📤 Share my vibe</button>
+</div></div>
+
+<div class="sheet" id="queueSheet" data-vx><div class="sheet-body">
+ <div class="sheet-head"><h3>☰ Queue</h3><button id="qClose" aria-label="Close">✕</button></div>
+ <div id="qBody"></div>
+</div></div>
+<div class="sheet" id="historySheet" data-vx><div class="sheet-body">
+ <div class="sheet-head"><h3>📜 Listening history</h3><div><button id="hClear" aria-label="Clear history">🗑</button><button data-close aria-label="Close">✕</button></div></div>
+ <div id="hBody"></div>
+</div></div>
+<div class="sheet" id="librarySheet" data-vx><div class="sheet-body">
+ <div class="sheet-head"><h3>♫ Library</h3><button data-close aria-label="Close">✕</button></div>
+ <div class="lib-grid" id="libGrid"></div>
+</div></div>
+<div class="sheet" id="albumsSheet" data-vx><div class="sheet-body">
+ <div class="sheet-head"><h3>💿 Albums</h3><button data-close aria-label="Close">✕</button></div>
+ <div id="albBody"></div>
+</div></div>
+<div class="sheet" id="playlistsSheet" data-vx><div class="sheet-body">
+ <div class="sheet-head"><h3>🎼 Playlists</h3><div><button id="plImport" aria-label="Import playlist">⬆</button><button data-close aria-label="Close">✕</button></div></div>
+ <div id="plBody"></div>
+</div></div>
+<div class="sheet" id="trackMenu" data-vx><div class="sheet-body">
+ <div class="sheet-head"><h3 id="tmTitle" class="tm-title">Song</h3><button data-close aria-label="Close">✕</button></div>
+ <div id="tmBody"></div>
+</div></div>
+
+<div class="sheet" id="profileSheet" data-vx><div class="sheet-body">
+ <div class="sheet-head"><h3>👤 Profile</h3><button data-close aria-label="Close">✕</button></div>
+ <div id="profBody"></div>
+</div></div>
+<input type="file" id="profPhoto" accept="image/*" hidden>
+<div class="sheet" id="wrappedSheet" data-vx><div class="sheet-body">
+ <div class="sheet-head"><h3>🎁 Time Machine</h3><button data-close aria-label="Close">✕</button></div>
+ <div id="wrBody"></div>
+</div></div>
+<div class="sheet" id="radioSheet" data-vx><div class="sheet-body">
+ <div class="sheet-head"><h3>📻 VIBEX Radio</h3><button data-close aria-label="Close">✕</button></div>
+ <div class="rd-now" id="rdNow" style="display:none">
+  <div class="rd-meta"><strong id="rdNowName"></strong><small id="rdNowSub"></small></div>
+  <button id="rdPrev" aria-label="Previous station">⏮</button><button id="rdPlay" aria-label="Pause or resume">⏯</button><button id="rdNext" aria-label="Next station">⏭</button>
+ </div>
+ <h4>Genres</h4><div class="chips" id="rdGenres"></div>
+ <h4>Moods</h4><div class="chips" id="rdMoods"></div>
+ <div class="chips"><button class="chip" id="rdFavBtn">♥ Favorites</button><button class="chip" id="rdSurprise">🎲 Surprise me</button></div>
+ <div id="rdList"></div>
+</div></div>
+<div class="sheet" id="importSheet" data-vx><div class="sheet-body">
+ <div class="sheet-head"><h3>⬆ Import playlist</h3><button data-close aria-label="Close">✕</button></div>
+ <p class="note">Paste a VIBEX playlist link or JSON, or choose a .json file. Only song names and artists are imported — never audio.</p>
+ <textarea id="impText" class="keyin imp-text" rows="3" placeholder="Paste link or JSON here"></textarea>
+ <div class="chips"><button class="chip on" id="impPreviewBtn">Preview</button><label class="chip" for="impFile">📄 Choose file</label><input type="file" id="impFile" accept=".json,application/json" hidden></div>
+ <p class="err" id="impErr"></p>
+ <div id="impPreview"></div>
+ <button class="primary" id="impGo" style="display:none;width:100%;margin-top:12px">Import as playlist</button>
+</div></div>
+<div class="sheet" id="pickerSheet" data-vx><div class="sheet-body">
+ <div class="sheet-head"><h3>🎼 Add to playlist</h3><button data-close aria-label="Close">✕</button></div>
+ <div id="pkBody"></div>
+</div></div>
+<div class="sheet" id="moodSheet" data-vx><div class="sheet-body">
+ <div class="sheet-head"><h3>🧠 Mood AI</h3><button data-close aria-label="Close">✕</button></div>
+ <p class="note">How are you feeling? Pick a mood and/or describe it — VIBEX AI suggests real songs (checked against music sources) and a playlist.</p>
+ <div class="mood-grid" id="moodGrid"></div>
+ <div class="chips"><input id="moodText" class="keyin" type="text" maxlength="200" placeholder="Describe your mood… (e.g. missing home, rainy evening)"><button class="chip" id="moodMic" aria-label="Speak your mood">🎙</button></div>
+ <button class="primary" id="moodGo" style="width:100%;margin:10px 0">✦ Suggest songs &amp; playlist</button>
+ <h4>Works without AI too</h4>
+ <div class="chips"><button class="chip" id="moodRadio">📻 Radio for this mood</button><button class="chip" id="moodLocal">📱 From my phone</button><button class="chip" id="moodVibe">🎛 Apply vibe (EQ + theme)</button></div>
+ <p class="note" id="moodNote"></p>
+</div></div>
+<div class="sheet" id="roomsSheet" data-vx><div class="sheet-body">
+ <div class="sheet-head"><h3>🎧 Listening Rooms</h3><button data-close aria-label="Close">✕</button></div>
+ <div id="roomsBody"></div>
+</div></div>
+
+<audio id="audio"></audio>
+<script src="/js/player.js"></script>
+<script src="/js/queue.js"></script>
+<script src="/js/touchguard.js"></script>
+<script src="/js/mediasession.js"></script>
+<script src="/js/extras.js"></script>
+<script src="/js/ui2.js"></script>
+<script src="/js/playlists.js"></script>
+<script src="/js/profile.js"></script>
+<script src="/js/wrapped.js"></script>
+<script src="/js/radio.js"></script>
+<script src="/js/mood.js"></script>
+<script src="/js/rooms.js"></script>
+<script src="/js/ai.js"></script>
+</body>
+</html>

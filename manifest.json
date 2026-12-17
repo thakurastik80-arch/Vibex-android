@@ -1,0 +1,90 @@
+{
+ "id": "/",
+ "name": "VIBEX",
+ "short_name": "VIBEX",
+ "description": "VIBEX ULTRA \u2014 FEEL EVERY BEAT. OWN YOUR VIBE. Offline player, radio, AI mood music, lyrics and more.",
+ "lang": "en",
+ "dir": "ltr",
+ "categories": [
+  "music",
+  "entertainment"
+ ],
+ "start_url": "/index.html",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#090710",
+ "theme_color": "#090710",
+ "icons": [
+  {
+   "src": "/assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/icon-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "/assets/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "VIBEX AI",
+   "short_name": "AI",
+   "url": "/index.html?open=ai",
+   "icons": [
+    {
+     "src": "/assets/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "VIBEX Radio",
+   "short_name": "Radio",
+   "url": "/index.html?open=radio",
+   "icons": [
+    {
+     "src": "/assets/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Mood AI",
+   "short_name": "Mood",
+   "url": "/index.html?open=mood",
+   "icons": [
+    {
+     "src": "/assets/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Search music",
+   "short_name": "Search",
+   "url": "/index.html",
+   "icons": [
+    {
+     "src": "/assets/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}
