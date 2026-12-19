@@ -170,7 +170,15 @@ public class VenomVoiceService extends Service {
                 releaseRecognizer();
 
                 if (matches != null && !matches.isEmpty()) {
-                    askGemini(matches.get(0));
+                    String command = matches.get(0).toLowerCase(Locale.ROOT);
+
+                    if (command.contains("youtube") &&
+                        (command.contains("open") || command.contains("kholo") ||
+                         command.contains("khol") || command.contains("chalao"))) {
+                        openApp("com.google.android.youtube", "YouTube");
+                    } else {
+                        askGemini(matches.get(0));
+                    }
                 } else {
                     handler.postDelayed(() -> startListening(), 1000);
                 }
@@ -204,6 +212,25 @@ public class VenomVoiceService extends Service {
         if (recognizer != null) {
             recognizer.destroy();
             recognizer = null;
+        }
+    }
+
+    private void openApp(String packageName, String appName) {
+        try {
+            Intent launchIntent =
+                getPackageManager().getLaunchIntentForPackage(packageName);
+
+            if (launchIntent == null) {
+                speak(appName + " app nahi mili.");
+                return;
+            }
+
+            launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(launchIntent);
+            speak(appName + " khol raha hoon.");
+
+        } catch (Exception e) {
+            speak(appName + " open nahi ho paya.");
         }
     }
 
