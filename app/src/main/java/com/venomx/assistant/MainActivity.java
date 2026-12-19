@@ -15,12 +15,38 @@ import android.speech.tts.TextToSpeech;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
+    private void requestVoicePermission() {
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            pendingVoiceStart = true;
+            requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, VOICE_REQUEST);
+            return;
+        }
+        requestNotificationPermission();
+    }
+
+    private void requestNotificationPermission() {
+        if (android.os.Build.VERSION.SDK_INT >= 33 &&
+                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, NOTIFICATION_REQUEST);
+            return;
+        }
+        startVoiceService();
+    }
+
+    private void startVoiceService() {
+        Intent service = new Intent(this, VenomVoiceService.class);
+        if (android.os.Build.VERSION.SDK_INT >= 26) startForegroundService(service);
+        else startService(service);
+    }
 
     WebView web;
     TextToSpeech tts;
     boolean ttsReady = false;
 
     private static final int MIC_REQUEST = 101;
+    private static final int VOICE_REQUEST = 102;
+    private static final int NOTIFICATION_REQUEST = 103;
+    private boolean pendingVoiceStart = false;
     private PermissionRequest pendingRequest;
 
     @Override
@@ -74,6 +100,16 @@ public class MainActivity extends Activity {
     }
 
     public class VenomBridge {
+        @JavascriptInterface
+        public void startVoice() {
+            runOnUiThread(() -> requestVoicePermission());
+        }
+
+        @JavascriptInterface
+        public void stopVoice() {
+            Intent service = new Intent(MainActivity.this, VenomVoiceService.class);
+            stopService(service);
+        }
 
         @JavascriptInterface
         public void speak(String text) {
@@ -127,6 +163,25 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == MIC_REQUEST) {
+            if (pendingRequest != null) {
+                if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) pendingRequest.grant(pendingRequest.getResources());
+                else pendingRequest.deny();
+                pendingRequest = null;
+            }
+            return;
+        }
+        if (requestCode == VOICE_REQUEST) {
+            pendingVoiceStart = false;
+            if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) requestNotificationPermission();
+            else Toast.makeText(this, "Microphone permission required", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (requestCode == NOTIFICATION_REQUEST && checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) startVoiceService();
+    }
+
     protected void onDestroy() {
         if (tts != null) {
             tts.stop();
